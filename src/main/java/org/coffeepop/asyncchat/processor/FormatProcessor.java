@@ -2,22 +2,21 @@ package org.coffeepop.asyncchat.processor;
 
 import org.coffeepop.asyncchat.chat.ChatContext;
 import org.coffeepop.asyncchat.chat.ChatProcessor;
-import org.coffeepop.asyncchat.config.AsyncChatConfig;
 
+/**
+ * Translates legacy {@code &} color codes in the message body.
+ *
+ * <p>This deliberately does <b>not</b> insert the player name into the normal signed-chat path:
+ * vanilla chat type decorations already add the sender name, so composing the full
+ * {@code <player> message} here would duplicate it. The {@code format} option in
+ * {@link org.coffeepop.asyncchat.config.AsyncChatConfig} is applied by the emergency/system
+ * broadcaster instead.
+ */
 public final class FormatProcessor implements ChatProcessor {
-    private final AsyncChatConfig config;
-
-    public FormatProcessor(AsyncChatConfig config) {
-        this.config = config;
-    }
 
     @Override
     public ChatContext process(ChatContext context) {
-        String formatted = config.format
-                .replace("%player%", context.senderName())
-                .replace("%message%", context.processedMessage());
-        formatted = translateColorCodes(formatted);
-        return context.withProcessedMessage(formatted);
+        return context.withProcessedMessage(translateColorCodes(context.processedMessage()));
     }
 
     private static String translateColorCodes(String input) {

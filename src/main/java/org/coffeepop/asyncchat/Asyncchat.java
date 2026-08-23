@@ -49,12 +49,12 @@ public class Asyncchat implements ModInitializer {
         ChatPipeline normalPipeline = new ChatPipeline(List.of(
                 new CooldownProcessor(config),
                 new FilterProcessor(config),
-                new FormatProcessor(config)
+                new FormatProcessor()
         ));
         ChatPipeline emergencyPipeline = new ChatPipeline(List.of(
                 new CooldownProcessor(config),
                 new FilterProcessor(config),
-                new FormatProcessor(config)
+                new FormatProcessor()
         ));
 
         ServerBroadcaster serverBroadcaster = new ServerBroadcaster(broadcastGuard);
