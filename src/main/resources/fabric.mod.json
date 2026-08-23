@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "asyncchat",
+  "version": "${version}",
+  "name": "AsyncChat",
+  "description": "Server-side async chat processing with an emergency Netty path that keeps chat working while the main thread is stuck.",
+  "authors": [
+    "CoffeePop"
+  ],
+  "contact": {},
+  "license": "GPL-3.0",
+  "icon": "assets/asyncchat/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "org.coffeepop.asyncchat.Asyncchat"
+    ]
+  },
+  "mixins": [
+    "asyncchat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
