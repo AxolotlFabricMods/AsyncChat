@@ -28,6 +28,11 @@ public final class ChatEventListener {
             return true;
         }
 
+        // This is AsyncChat's own broadcast after the async pipeline. Let it through.
+        if (mod.getBroadcastGuard().isBroadcasting()) {
+            return true;
+        }
+
         String raw = message.signedContent();
         ChatContext context = ChatContext.normal(
                 sender.getUUID(),

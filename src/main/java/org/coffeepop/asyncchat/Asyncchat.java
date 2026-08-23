@@ -9,6 +9,7 @@ import org.coffeepop.asyncchat.config.ConfigManager;
 import org.coffeepop.asyncchat.core.ChatExecutor;
 import org.coffeepop.asyncchat.core.EmergencyChatExecutor;
 import org.coffeepop.asyncchat.core.MainThreadMonitor;
+import org.coffeepop.asyncchat.dispatcher.ChatBroadcastGuard;
 import org.coffeepop.asyncchat.dispatcher.EmergencyBroadcaster;
 import org.coffeepop.asyncchat.dispatcher.ServerBroadcaster;
 import org.coffeepop.asyncchat.event.ChatEventListener;
@@ -31,6 +32,7 @@ public class Asyncchat implements ModInitializer {
     private MainThreadMonitor monitor;
     private ChatExecutor chatExecutor;
     private EmergencyChatExecutor emergencyChatExecutor;
+    private ChatBroadcastGuard broadcastGuard;
 
     @Override
     public void onInitialize() {
@@ -42,6 +44,7 @@ public class Asyncchat implements ModInitializer {
         AsyncChatConfig config = configManager.get();
         this.playerRegistry = new PlayerRegistry();
         this.monitor = new MainThreadMonitor(config, playerRegistry);
+        this.broadcastGuard = new ChatBroadcastGuard();
 
         ChatPipeline normalPipeline = new ChatPipeline(List.of(
                 new CooldownProcessor(config),
@@ -54,7 +57,7 @@ public class Asyncchat implements ModInitializer {
                 new FormatProcessor(config)
         ));
 
-        ServerBroadcaster serverBroadcaster = new ServerBroadcaster();
+        ServerBroadcaster serverBroadcaster = new ServerBroadcaster(broadcastGuard);
         EmergencyBroadcaster emergencyBroadcaster = new EmergencyBroadcaster(playerRegistry, config);
 
         this.chatExecutor = new ChatExecutor(config, normalPipeline, serverBroadcaster);
@@ -88,6 +91,10 @@ public class Asyncchat implements ModInitializer {
 
     public ChatExecutor getChatExecutor() {
         return chatExecutor;
+    }
+
+    public ChatBroadcastGuard getBroadcastGuard() {
+        return broadcastGuard;
     }
 
     public EmergencyChatExecutor getEmergencyChatExecutor() {

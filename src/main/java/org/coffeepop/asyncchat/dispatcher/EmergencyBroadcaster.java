@@ -29,7 +29,7 @@ public final class EmergencyBroadcaster {
 
         String formatted = config.format
                 .replace("%player%", context.senderName())
-                .replace("%message%", context.rawMessage());
+                .replace("%message%", context.processedMessage());
         formatted = translateColorCodes(formatted);
         ClientboundSystemChatPacket packet = new ClientboundSystemChatPacket(Component.literal(formatted), false);
 

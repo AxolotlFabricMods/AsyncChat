@@ -10,6 +10,11 @@ import org.coffeepop.asyncchat.chat.ChatContext;
  * Broadcasts normal-path chat results back on the Minecraft main thread.
  */
 public final class ServerBroadcaster {
+    private final ChatBroadcastGuard guard;
+
+    public ServerBroadcaster(ChatBroadcastGuard guard) {
+        this.guard = guard;
+    }
 
     public void broadcast(ChatContext context, MinecraftServer server) {
         if (context.cancelled()) {
@@ -28,15 +33,20 @@ public final class ServerBroadcaster {
                 return;
             }
 
+            final PlayerChatMessage finalMessage;
             if (!context.processedMessage().equals(context.rawMessage())) {
-                message = message.withUnsignedContent(Component.literal(context.processedMessage()));
+                finalMessage = message.withUnsignedContent(Component.literal(context.processedMessage()));
+            } else {
+                finalMessage = message;
             }
 
-            if (context.boundChatType() != null) {
-                server.getPlayerList().broadcastChatMessage(message, sender, context.boundChatType());
-            } else {
-                server.getPlayerList().broadcastSystemMessage(Component.literal(context.processedMessage()), false);
-            }
+            guard.runWithGuard(() -> {
+                if (context.boundChatType() != null) {
+                    server.getPlayerList().broadcastChatMessage(finalMessage, sender, context.boundChatType());
+                } else {
+                    server.getPlayerList().broadcastSystemMessage(Component.literal(context.processedMessage()), false);
+                }
+            });
         });
     }
 }
