@@ -12,9 +12,9 @@ A server-side Fabric mod that makes chat processing asynchronous and keeps chat 
 
 ## Requirements
 
-- Minecraft `26.1.2`
-- Fabric Loader `0.19.3`
-- Fabric API `0.155.2+26.1.2`
+- Minecraft `26.2`
+- Fabric Loader `0.20.1`
+- Fabric API `0.161.2+26.2`
 - Java 25
 
 ## Build
