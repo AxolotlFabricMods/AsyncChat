@@ -6,6 +6,8 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.Permissions;
 import org.coffeepop.asyncchat.Asyncchat;
 import org.coffeepop.asyncchat.core.ChatMode;
@@ -36,7 +38,7 @@ public final class AsyncChatCommand {
                             return 1;
                         }))
                 .then(Commands.literal("reload")
-                        .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                        .requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
                         .executes(ctx -> {
                             mod.getConfigManager().reload();
                             ctx.getSource().sendSuccess(() -> Component.literal("AsyncChat config reloaded."), true);
