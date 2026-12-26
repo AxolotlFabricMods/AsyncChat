@@ -1,6 +1,18 @@
-# AsyncChat
+<p align="center">
+  <img src="src/main/resources/assets/asyncchat/icon.png" alt="AsyncChat" width="128">
+</p>
 
-A server-side Fabric mod that makes chat processing asynchronous and keeps chat working even when the Minecraft main thread is completely stuck.
+<h1 align="center">AsyncChat</h1>
+
+<p align="center">
+  A server-side Fabric mod that keeps chat responsive when the Minecraft server thread stalls.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-26.2--26.4.1-5b7f3a?style=flat-square" alt="Minecraft 26.2–26.4.1">
+  <img src="https://img.shields.io/badge/Loader-Fabric-d6a85d?style=flat-square" alt="Fabric Loader">
+  <img src="https://img.shields.io/badge/Java-25-b07219?style=flat-square" alt="Java 25">
+</p>
 
 ## Features
 
