@@ -13,6 +13,17 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    name: Build MC ${{ matrix.minecraft_version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft_version: '26.2'
+            fabric_version: '0.161.2+26.2'
+          - minecraft_version: '26.3'
+            fabric_version: '0.170.0+26.3'
+          - minecraft_version: '26.4.1'
+            fabric_version: '0.170.0+26.4.1'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -27,12 +38,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build
-        run: ./gradlew build --no-daemon
+        run: ./gradlew build --no-daemon -Pminecraft_version=${{ matrix.minecraft_version }} -Pfabric_version=${{ matrix.fabric_version }}
 
       - name: Upload jar
         uses: actions/upload-artifact@v7
         with:
-          name: asyncchat-fabric-jar
+          name: asyncchat-fabric-jar-${{ matrix.minecraft_version }}
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
